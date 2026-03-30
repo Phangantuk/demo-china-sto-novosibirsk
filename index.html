@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>СТО Китай Авто — ремонт китайских автомобилей в Новосибирске</title>
   <meta name="description" content="СТО Китай Авто, Новосибирск. Обслуживание и ремонт китайских автомобилей: диагностика, ТО, подвеска, тормоза, автоэлектрика.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="СТО Китай Авто — демо-сайт локального сервиса">
+  <meta property="og:description" content="Демонстрационный пример сайта мини-СТО по китайским автомобилям.">
+  <meta property="og:url" content="https://china-sto-novosibirsk.vercel.app/">
+  <meta property="og:image" content="https://china-sto-novosibirsk.vercel.app/assets/images/og-cover.svg">
+  <link rel="canonical" href="https://china-sto-novosibirsk.vercel.app/">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
@@ -83,6 +91,20 @@
       font-weight: 700;
       font-size: 0.88rem;
       margin-bottom: 12px;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #cad8ea;
+      background: #eef3fb;
+      color: #2d527f;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     /* Header */
@@ -289,6 +311,11 @@
       color: #465468;
     }
 
+    .required {
+      color: #b33f3f;
+      margin-left: 4px;
+    }
+
     input, textarea {
       width: 100%;
       margin-top: 6px;
@@ -320,7 +347,19 @@
       color: #435466;
     }
 
+    .contact-list a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dashed #93a8c3;
+    }
+
+    .contact-list a:hover {
+      border-bottom-color: #5c789b;
+    }
+
     .submit-msg { font-size: 0.9rem; color: #275381; min-height: 1.2em; }
+
+    .form-note { font-size: 0.84rem; margin-top: -4px; color: #5f6f83; }
 
     /* Footer */
     footer {
@@ -332,6 +371,8 @@
 
     .footer-grid { display: grid; gap: 8px; color: #4d5c6f; font-size: 0.92rem; }
     .footer-grid strong { color: #2a394b; font-size: 1rem; }
+    .footer-grid a { color: inherit; text-decoration: none; border-bottom: 1px dashed #93a8c3; width: fit-content; }
+    .footer-grid a:hover { border-bottom-color: #5c789b; }
 
     @media (max-width: 920px) {
       .hero-wrap,
@@ -395,6 +436,7 @@
     <section class="section">
       <div class="container hero-wrap">
         <div>
+          <div class="demo-badge">Демонстрационный проект для показа формата сайта</div>
           <div class="chip">Новосибирск • удобная запись по телефону и WhatsApp</div>
           <h1>Ремонт и обслуживание китайских автомобилей в Новосибирске</h1>
           <p class="lead">Простое и понятное СТО для владельцев Chery, Geely, Haval, Omoda, Exeed и других китайских марок. Запись по телефону и в WhatsApp.</p>
@@ -510,19 +552,16 @@
         <div class="card">
           <h2>Контакты и запись</h2>
           <p class="lead">Оставьте заявку, и мы свяжемся, чтобы уточнить марку автомобиля и удобное время.</p>
-          <form id="chinaForm" class="form-grid">
-            <label>Имя
-              <input type="text" name="name" required placeholder="Ваше имя">
-            </label>
-            <label>Телефон
-              <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
-            </label>
-            <label>Марка автомобиля
-              <input type="text" name="brand" required placeholder="Например: Geely">
-            </label>
-            <label>Что нужно сделать
-              <textarea name="task" required placeholder="Коротко опишите задачу"></textarea>
-            </label>
+          <form id="chinaForm" class="form-grid" novalidate>
+            <label for="chinaName">Имя<span class="required">*</span></label>
+            <input id="chinaName" type="text" name="name" required minlength="2" autocomplete="name" placeholder="Ваше имя">
+            <label for="chinaPhone">Телефон<span class="required">*</span></label>
+            <input id="chinaPhone" type="tel" name="phone" required pattern="^\+?[0-9\s\-()]{8,}$" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+            <label for="chinaBrand">Марка автомобиля<span class="required">*</span></label>
+            <input id="chinaBrand" type="text" name="brand" required minlength="2" placeholder="Например: Geely">
+            <label for="chinaTask">Что нужно сделать<span class="required">*</span></label>
+            <textarea id="chinaTask" name="task" required minlength="10" placeholder="Коротко опишите задачу"></textarea>
+            <p class="form-note">Демо-форма: для реальной отправки задайте FORM_ENDPOINT в коде.</p>
             <button class="btn btn-primary" type="submit">Отправить заявку</button>
             <p class="submit-msg" id="chinaMsg" aria-live="polite"></p>
           </form>
@@ -531,9 +570,9 @@
         <aside class="card">
           <h3>Контактные данные</h3>
           <ul class="contact-list">
-            <li>Телефон: +7 (900) 000-00-00</li>
-            <li>WhatsApp: +7 (900) 000-00-00</li>
-            <li>Email: hello@example.ru</li>
+            <li>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li>WhatsApp: <a href="https://wa.me/79000000000" target="_blank" rel="noopener noreferrer">+7 (900) 000-00-00</a></li>
+            <li>Email: <a href="mailto:hello@example.ru">hello@example.ru</a></li>
             <li>Адрес: Новосибирск, ул. Фабричная, 10</li>
             <li>График: Пн–Сб, 10:00–19:00</li>
           </ul>
@@ -547,12 +586,17 @@
     <div class="container footer-grid">
       <strong>СТО Китай Авто</strong>
       <p>Новосибирск</p>
-      <p>Телефон: +7 (900) 000-00-00 • WhatsApp: +7 (900) 000-00-00 • Email: hello@example.ru</p>
-      <p>Небольшой сервис по обслуживанию китайских автомобилей</p>
+      <a href="tel:+79000000000">Телефон: +7 (900) 000-00-00</a>
+      <a href="https://wa.me/79000000000" target="_blank" rel="noopener noreferrer">WhatsApp: +7 (900) 000-00-00</a>
+      <a href="mailto:hello@example.ru">Email: hello@example.ru</a>
+      <p>Демонстрационный пример сайта для локального СТО</p>
     </div>
   </footer>
 
   <script>
+    // Для подключения реальной отправки задайте URL endpoint
+    const FORM_ENDPOINT = "";
+
     // Бургер-меню
     const burger = document.querySelector('.burger');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -602,14 +646,49 @@
       });
     });
 
-    // Демонстрационная форма
+    // Форма: валидация + опциональная отправка в endpoint
     const chinaForm = document.getElementById('chinaForm');
     const chinaMsg = document.getElementById('chinaMsg');
 
-    chinaForm.addEventListener('submit', (event) => {
+    chinaForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      chinaForm.reset();
-      chinaMsg.textContent = 'Спасибо! Заявка отправлена. Свяжемся для подтверждения записи.';
+
+      if (!chinaForm.checkValidity()) {
+        chinaMsg.textContent = 'Проверьте обязательные поля формы.';
+        chinaForm.reportValidity();
+        return;
+      }
+
+      if (!FORM_ENDPOINT) {
+        chinaForm.reset();
+        chinaMsg.textContent = 'Демо-режим: отправка выключена. Для продакшена задайте FORM_ENDPOINT.';
+        return;
+      }
+
+      const formData = new FormData(chinaForm);
+      const payload = {
+        name: String(formData.get('name') || '').trim(),
+        phone: String(formData.get('phone') || '').trim(),
+        brand: String(formData.get('brand') || '').trim(),
+        task: String(formData.get('task') || '').trim()
+      };
+
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('endpoint-error');
+        }
+
+        chinaForm.reset();
+        chinaMsg.textContent = 'Спасибо! Заявка отправлена. Свяжемся для подтверждения записи.';
+      } catch (error) {
+        chinaMsg.textContent = 'Ошибка отправки. Проверьте endpoint формы.';
+      }
     });
   </script>
 </body>

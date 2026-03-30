@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Демо: СТО Китай Авто">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#edf3fc"/>
+      <stop offset="1" stop-color="#dae6f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="70" y="70" width="1060" height="490" rx="28" fill="#fff" stroke="#cddbf0"/>
+  <text x="110" y="170" font-size="26" fill="#345a87" font-family="Arial, sans-serif" font-weight="700">Демонстрационный проект</text>
+  <text x="110" y="255" font-size="62" fill="#21384f" font-family="Arial, sans-serif" font-weight="700">СТО Китай Авто</text>
+  <text x="110" y="305" font-size="30" fill="#4f637d" font-family="Arial, sans-serif">Пример сайта мини-СТО для китайских марок</text>
+  <rect x="110" y="350" width="260" height="60" rx="14" fill="#335f94"/>
+  <text x="150" y="388" font-size="28" fill="#fff" font-family="Arial, sans-serif" font-weight="700">Записаться</text>
+</svg>
