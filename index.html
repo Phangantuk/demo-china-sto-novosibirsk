@@ -1,0 +1,616 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТО Китай Авто — ремонт китайских автомобилей в Новосибирске</title>
+  <meta name="description" content="СТО Китай Авто, Новосибирск. Обслуживание и ремонт китайских автомобилей: диагностика, ТО, подвеска, тормоза, автоэлектрика.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #f5f6f9;
+      --surface: #ffffff;
+      --soft: #f8f9fc;
+      --text: #202832;
+      --muted: #626f7d;
+      --accent: #335f94;
+      --accent-dark: #21446c;
+      --line: #d8e0eb;
+      --soft-accent: #dde8f7;
+      --shadow: 0 12px 28px rgba(32, 40, 50, 0.08);
+      --radius: 14px;
+      --container: min(1120px, 92%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: radial-gradient(circle at 0 0, #ffffff 0%, var(--bg) 44%);
+    }
+
+    .container { width: var(--container); margin: 0 auto; }
+    .section { padding: 80px 0; }
+
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
+    h2 { font-size: clamp(1.62rem, 3vw, 2.2rem); margin-bottom: 14px; }
+    h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    p { color: var(--muted); }
+
+    .lead { max-width: 740px; margin-bottom: 24px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-secondary { background: #fff; border-color: var(--line); color: var(--text); }
+    .btn-secondary:hover { border-color: #beccdf; transform: translateY(-1px); }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--soft-accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(245, 246, 249, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .nav { display: flex; gap: 18px; }
+
+    .nav a {
+      text-decoration: none;
+      color: #33404f;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav a:hover { color: var(--accent-dark); }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .burger::before,
+    .burger::after,
+    .burger span {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      height: 2px;
+      background: #2f3d4b;
+      transition: 0.2s ease;
+    }
+
+    .burger::before { top: 12px; }
+    .burger span { top: 19px; }
+    .burger::after { top: 26px; }
+
+    .burger.open span { opacity: 0; }
+    .burger.open::before { top: 19px; transform: rotate(45deg); }
+    .burger.open::after { top: 19px; transform: rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 10px 0 14px;
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu nav {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: #334150;
+      font-weight: 600;
+      padding: 7px 0;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .hero-panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .hero-panel ul {
+      margin: 12px 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .hero-panel li {
+      border: 1px solid #d5dfeb;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px 10px;
+      color: #3c4d60;
+      font-size: 0.9rem;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 15px;
+    }
+
+    .step strong {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #c9d7ea;
+      background: #e5eef9;
+      color: #294f7d;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .step p { font-size: 0.94rem; }
+
+    /* FAQ */
+    .faq-list { max-width: 900px; display: grid; gap: 10px; }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: #fff;
+      text-align: left;
+      padding: 14px 16px;
+      font: inherit;
+      font-weight: 700;
+      color: #2d3b4b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-q span { font-size: 1.2rem; color: #687789; transition: 0.2s ease; }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .faq-a p { padding: 0 16px 16px; font-size: 0.95rem; }
+    .faq-item.active .faq-q span { transform: rotate(45deg); }
+
+    /* Contacts */
+    .contacts-wrap {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .form-grid { display: grid; gap: 12px; }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #465468;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid #cbdaea;
+      border-radius: 10px;
+      background: #fff;
+      padding: 12px;
+      font: inherit;
+      color: #2c3c4e;
+      outline: none;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus { border-color: #94afd0; }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .contact-list li {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--soft);
+      padding: 10px;
+      font-size: 0.93rem;
+      color: #435466;
+    }
+
+    .submit-msg { font-size: 0.9rem; color: #275381; min-height: 1.2em; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: #edf2f8;
+      padding: 24px 0 34px;
+      margin-top: 6px;
+    }
+
+    .footer-grid { display: grid; gap: 8px; color: #4d5c6f; font-size: 0.92rem; }
+    .footer-grid strong { color: #2a394b; font-size: 1rem; }
+
+    @media (max-width: 920px) {
+      .hero-wrap,
+      .grid-2,
+      .grid-3,
+      .contacts-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .nav,
+      .header-inner > .btn-primary {
+        display: none;
+      }
+
+      .burger { display: inline-block; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 64px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .hero-actions .btn,
+      .mobile-menu .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand">СТО Китай Авто</a>
+
+        <nav class="nav" aria-label="Основное меню">
+          <a href="#services">Услуги</a>
+          <a href="#brands">Марки</a>
+          <a href="#about">О сервисе</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <a href="#contacts" class="btn btn-primary">Записаться</a>
+
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu">
+        <nav>
+          <a href="#services">Услуги</a>
+          <a href="#brands">Марки</a>
+          <a href="#about">О сервисе</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a href="#contacts" class="btn btn-primary">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="section">
+      <div class="container hero-wrap">
+        <div>
+          <div class="chip">Новосибирск • удобная запись по телефону и WhatsApp</div>
+          <h1>Ремонт и обслуживание китайских автомобилей в Новосибирске</h1>
+          <p class="lead">Простое и понятное СТО для владельцев Chery, Geely, Haval, Omoda, Exeed и других китайских марок. Запись по телефону и в WhatsApp.</p>
+          <div class="hero-actions">
+            <a href="#contacts" class="btn btn-primary">Записаться</a>
+            <a href="tel:+79000000000" class="btn btn-secondary">Позвонить</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h3>Что делаем в сервисе</h3>
+          <p>Работаем как небольшой локальный сервис: без лишнего формализма и с понятной коммуникацией.</p>
+          <ul>
+            <li>Диагностика и поиск неисправностей</li>
+            <li>ТО и замена расходников</li>
+            <li>Подвеска, тормоза, автоэлектрика</li>
+          </ul>
+          <p>График работы: Пн–Сб, 10:00–19:00</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Какие марки обслуживаем -->
+    <section class="section" id="brands">
+      <div class="container">
+        <h2>Какие марки обслуживаем</h2>
+        <div class="grid grid-3">
+          <article class="card"><h3>Chery</h3></article>
+          <article class="card"><h3>Geely</h3></article>
+          <article class="card"><h3>Haval</h3></article>
+          <article class="card"><h3>Omoda</h3></article>
+          <article class="card"><h3>Exeed</h3></article>
+          <article class="card"><h3>Changan</h3></article>
+          <article class="card"><h3>Jetour</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2>Услуги</h2>
+        <div class="grid grid-3">
+          <article class="card"><h3>Диагностика</h3><p>Проверка состояния автомобиля и поиск причин текущих ошибок.</p></article>
+          <article class="card"><h3>Техническое обслуживание</h3><p>Плановое ТО с базовой проверкой ключевых узлов и систем.</p></article>
+          <article class="card"><h3>Подвеска и тормоза</h3><p>Диагностика и ремонт элементов подвески и тормозной системы.</p></article>
+          <article class="card"><h3>Автоэлектрика</h3><p>Работы по электрике, датчикам и электронным компонентам.</p></article>
+          <article class="card"><h3>Замена расходников</h3><p>Фильтры, жидкости и другие расходные материалы по регламенту.</p></article>
+          <article class="card"><h3>Поиск неисправностей</h3><p>Пошаговая проверка для нестабильных и неочевидных проблем.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- О сервисе -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2>Небольшой сервис без перегруза</h2>
+        <p class="lead">Работаем с китайскими автомобилями и делаем ставку на понятный подход: объясняем по делу, не перегружаем лишними услугами и стараемся сделать запись и обслуживание удобными для клиента.</p>
+
+        <div class="grid grid-2">
+          <article class="card"><h3>Понятная запись</h3><p>Быстро согласуем удобное время без долгих ожиданий и сложных форм.</p></article>
+          <article class="card"><h3>Удобный контакт с телефона</h3><p>Основные действия доступны с мобильного: звонок, WhatsApp, заявка.</p></article>
+          <article class="card"><h3>Специализация на китайских авто</h3><p>Фокусируемся на марках, с которыми чаще всего работают клиенты сервиса.</p></article>
+          <article class="card"><h3>Спокойный сервис без лишнего навязывания</h3><p>Предлагаем только необходимые работы и объясняем их простым языком.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как проходит запись -->
+    <section class="section" id="booking">
+      <div class="container">
+        <h2>Как проходит запись</h2>
+        <div class="steps">
+          <article class="step"><strong>1</strong><p>Оставляете заявку или звоните</p></article>
+          <article class="step"><strong>2</strong><p>Коротко описываете задачу</p></article>
+          <article class="step"><strong>3</strong><p>Подбираем удобное время</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <button class="faq-q" aria-expanded="false">Работаете только с китайскими авто?<span>+</span></button>
+            <div class="faq-a"><p>Основной фокус — китайские марки, но по записи можем посмотреть и другие автомобили.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" aria-expanded="false">Можно ли приехать на диагностику?<span>+</span></button>
+            <div class="faq-a"><p>Да, диагностика проводится по предварительной записи в удобное для вас время.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" aria-expanded="false">Делаете ли ТО и расходники?<span>+</span></button>
+            <div class="faq-a"><p>Да, выполняем плановое обслуживание и замену основных расходных материалов.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" aria-expanded="false">Можно ли записаться через WhatsApp?<span>+</span></button>
+            <div class="faq-a"><p>Да, запись через WhatsApp доступна в рабочее время сервиса.</p></div>
+          </article>
+          <article class="faq-item">
+            <button class="faq-q" aria-expanded="false">Работаете ли в выходные?<span>+</span></button>
+            <div class="faq-a"><p>Работаем по субботам с 10:00 до 19:00, воскресенье — выходной.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section" id="contacts">
+      <div class="container contacts-wrap">
+        <div class="card">
+          <h2>Контакты и запись</h2>
+          <p class="lead">Оставьте заявку, и мы свяжемся, чтобы уточнить марку автомобиля и удобное время.</p>
+          <form id="chinaForm" class="form-grid">
+            <label>Имя
+              <input type="text" name="name" required placeholder="Ваше имя">
+            </label>
+            <label>Телефон
+              <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+            </label>
+            <label>Марка автомобиля
+              <input type="text" name="brand" required placeholder="Например: Geely">
+            </label>
+            <label>Что нужно сделать
+              <textarea name="task" required placeholder="Коротко опишите задачу"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+            <p class="submit-msg" id="chinaMsg" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h3>Контактные данные</h3>
+          <ul class="contact-list">
+            <li>Телефон: +7 (900) 000-00-00</li>
+            <li>WhatsApp: +7 (900) 000-00-00</li>
+            <li>Email: hello@example.ru</li>
+            <li>Адрес: Новосибирск, ул. Фабричная, 10</li>
+            <li>График: Пн–Сб, 10:00–19:00</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <strong>СТО Китай Авто</strong>
+      <p>Новосибирск</p>
+      <p>Телефон: +7 (900) 000-00-00 • WhatsApp: +7 (900) 000-00-00 • Email: hello@example.ru</p>
+      <p>Небольшой сервис по обслуживанию китайских автомобилей</p>
+    </div>
+  </footer>
+
+  <script>
+    // Бургер-меню
+    const burger = document.querySelector('.burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    });
+
+    // Якоря и закрытие мобильного меню
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        if (mobileMenu.classList.contains('open')) {
+          mobileMenu.classList.remove('open');
+          burger.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Accordion FAQ
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const q = item.querySelector('.faq-q');
+      const a = item.querySelector('.faq-a');
+
+      q.addEventListener('click', () => {
+        const active = item.classList.contains('active');
+
+        faqItems.forEach((el) => {
+          el.classList.remove('active');
+          el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+          el.querySelector('.faq-a').style.maxHeight = null;
+        });
+
+        if (!active) {
+          item.classList.add('active');
+          q.setAttribute('aria-expanded', 'true');
+          a.style.maxHeight = a.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // Демонстрационная форма
+    const chinaForm = document.getElementById('chinaForm');
+    const chinaMsg = document.getElementById('chinaMsg');
+
+    chinaForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      chinaForm.reset();
+      chinaMsg.textContent = 'Спасибо! Заявка отправлена. Свяжемся для подтверждения записи.';
+    });
+  </script>
+</body>
+</html>
